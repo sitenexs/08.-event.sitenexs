@@ -28,9 +28,9 @@
         .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
         .bg-grid-pattern { background-image: linear-gradient(to right, rgba(79, 70, 229, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(79, 70, 229, 0.045) 1px, transparent 1px); background-size: 28px 28px; }
         .bg-gradient-soft { background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%); }
-        .page-section { padding: 5.25rem 0 2.5rem; display: flex; justify-content: center; }
+        .page-section { padding: 5.25rem 0 2.5rem; display: flex; justify-content: center; position: relative; z-index: 1; }
         
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 1.15rem; font-size: 0.85rem; font-weight: 700; border-radius: var(--radius-full); cursor: pointer; border: none; transition: var(--transition); white-space: nowrap; flex-shrink: 0; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 1.15rem; font-size: 0.85rem; font-weight: 700; border-radius: var(--radius-full); cursor: pointer; border: none; transition: var(--transition); white-space: nowrap; flex-shrink: 0; position: relative; z-index: 2; }
         .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22); }
         .btn-primary:hover { opacity: 0.96; transform: translateY(-1px); }
         .btn-secondary { background-color: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-subtle); }
@@ -42,6 +42,7 @@
             padding: 0.85rem 1.1rem; border-radius: var(--radius-lg); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
             border: 1px solid var(--border-subtle); z-index: 99999; display: flex; align-items: center; gap: 0.7rem;
             transform: translateY(-16px); opacity: 0; transition: all 0.35s ease; max-width: calc(100vw - 32px);
+            pointer-events: none;
         }
         .sitenexs-toast.show { transform: translateY(0); opacity: 1; }
         .sitenexs-toast-text h4 { font-size: 0.86rem; font-weight: 800; }
@@ -99,6 +100,7 @@
             gap: 0.75rem;
             position: relative; 
             overflow: hidden; 
+            z-index: 2;
         }
         .wallet-card::before { 
             content: ''; 
@@ -106,14 +108,22 @@
             top: 0; left: 0; right: 0; 
             height: 4px; 
             background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-purple) 100%); 
+            z-index: 0;
+            pointer-events: none;
         }
-        .wallet-info { flex: 1; min-width: 0; }
+        .wallet-info { flex: 1; min-width: 0; position: relative; z-index: 1; }
         .wallet-info h3 { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .wallet-info .balance { 
             font-size: 1.45rem; font-weight: 800; 
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); 
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
             margin-top: 0.15rem; white-space: nowrap; line-height: 1.2;
+        }
+        .withdraw-link-btn {
+            position: relative;
+            z-index: 3;
+            pointer-events: auto;
+            touch-action: manipulation;
         }
 
         .tabs { display: flex; background: var(--bg-card); border-radius: var(--radius-lg); padding: 4px; border: 1px solid var(--border-subtle); box-shadow: 0 2px 6px rgba(0,0,0,0.02); gap: 4px; }
@@ -254,7 +264,7 @@
                         <h3>Saldo Reward Anda</h3>
                         <div class="balance" id="userBalance">Rp 0</div>
                     </div>
-                    <a href="https://event.sitenexs.com/event-sosmed/tarik-saldo/" class="btn btn-primary"><i class="fas fa-wallet"></i> Tarik Saldo</a>
+                    <a href="https://event.sitenexs.com/event-sosmed/tarik-saldo/" id="withdrawPageLink" class="btn btn-primary withdraw-link-btn"><i class="fas fa-wallet"></i> Tarik Saldo</a>
                 </div>
 
                 <div class="tabs">
@@ -346,6 +356,14 @@
         let selectedMission = null;
         let allMissionsCache = [];
         let currentFilter = 'all';
+
+        const withdrawLinkEl = document.getElementById('withdrawPageLink');
+        if (withdrawLinkEl) {
+            withdrawLinkEl.addEventListener('click', function(e) {
+                e.stopPropagation();
+                window.location.href = this.href;
+            });
+        }
 
         async function fetchUserBalance(uid) {
             try {
