@@ -1,472 +1,350 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sitenexs — Event & Misi Media Sosial</title>
     
     <meta name="description" content="Sitenexs Event. Mitra transformasi digital UMKM Indonesia.">
-    <link rel="icon" type="image/png" href="https://sitenexs.com/assets/logo/logo.png" id="faviconImg" onerror="this.href='https://placehold.co/64x64/4f46e5/ffffff?text=SN'">
+    <link rel="icon" type="image/png" href="https://sitenexs.com/assets/logo/logo.png" id="faviconImg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.06)',
-                        'card-hover': '0 20px 35px -12px rgba(79, 70, 229, 0.14)',
-                        'wallet': '0 24px 48px -12px rgba(30, 27, 75, 0.35)',
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
-        /* Custom utilities & micro-animations */
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-            overflow-x: hidden;
+        :root {
+            --primary: #4f46e5; --primary-dark: #4338ca; --primary-light: #e0e7ff;
+            --accent: #06b6d4; --accent-purple: #8b5cf6; --accent-emerald: #10b981;
+            --bg-body: #f8fafc; --bg-card: #ffffff;
+            --text-main: #0f172a; --text-muted: #64748b; --border-subtle: #e2e8f0;
+            --border-medium: #cbd5e1; --shadow-card: 0 20px 40px -12px rgba(79, 70, 229, 0.12);
+            --radius-md: 0.5rem; --radius-lg: 0.875rem; --radius-xl: 1.25rem; --radius-full: 9999px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(79, 70, 229, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(79, 70, 229, 0.05) 1px, transparent 1px); background-size: 32px 32px; }
+        .bg-gradient-soft { background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%); }
+        .page-section { padding: 5.5rem 0; display: flex; justify-content: center; }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.6rem 1.2rem; font-size: 0.88rem; font-weight: 700; border-radius: var(--radius-full); cursor: pointer; border: none; transition: var(--transition); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+        .btn-primary:hover { opacity: 0.95; transform: translateY(-1px); }
+        .btn-secondary { background-color: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-subtle); }
+        .btn-secondary:hover { background-color: #e2e8f0; border-color: var(--border-medium); }
+        .btn-block { width: 100%; border-radius: var(--radius-md); padding: 0.75rem 1rem; }
 
-        .bg-mesh-grid {
-            background-color: #f8fafc;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
-                linear-gradient(to right, rgba(79, 70, 229, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(79, 70, 229, 0.035) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-        }
-
-        /* Executive Wallet Card Styling */
-        .executive-wallet {
-            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #4338ca 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        .executive-wallet::before {
-            content: '';
-            position: absolute;
-            top: -40%;
-            right: -15%;
-            width: 320px;
-            height: 320px;
-            background: radial-gradient(circle, rgba(6, 182, 212, 0.32) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        .executive-wallet::after {
-            content: '';
-            position: absolute;
-            bottom: -50%;
-            left: -10%;
-            width: 260px;
-            height: 260px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        /* Hide scrollbars cleanly for filter strip */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* Section Transition */
-        .section-content { display: none; }
-        .section-content.active {
-            display: block;
-            animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes slideUpFade {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Modal Transitions */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(6px);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
-        }
-        .modal-card {
-            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.95) translateY(8px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        /* Profile Dropdown */
-        .profile-dropdown {
-            display: none;
-            animation: dropdownFade 0.2s ease-out;
-        }
-        .profile-dropdown.show { display: block; }
-        @keyframes dropdownFade {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Toast Notification */
         .sitenexs-toast {
-            position: fixed;
-            top: 88px;
-            right: 20px;
-            z-index: 99999;
-            transform: translateX(120%);
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: fixed; top: 100px; right: 20px; background: #ffffff; color: var(--text-main);
+            padding: 1rem 1.25rem; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+            border: 1px solid var(--border-subtle); z-index: 99999; display: flex; align-items: center; gap: 0.75rem;
+            transform: translateY(-20px); opacity: 0; transition: all 0.4s ease;
         }
-        .sitenexs-toast.show {
-            transform: translateX(0);
-            opacity: 1;
+        .sitenexs-toast.show { transform: translateY(0); opacity: 1; }
+
+        /* NAVBAR & LOGO YANG RAPI & PRESISI */
+        #navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+        .logo { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        .logo-img { height: 40px; width: 40px; min-width: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25); flex-shrink: 0; }
+        .logo-text { font-weight: 800; font-size: 1.25rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; letter-spacing: -0.3px; }
+        
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.9rem; font-weight: 600; }
+        .nav-links a { color: var(--text-muted); transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* USER PROFILE DROPDOWN MENU */
+        .user-profile-wrapper { position: relative; display: inline-block; }
+        .user-profile-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+            background: #ffffff; border: 1px solid var(--border-medium); border-radius: var(--radius-full);
+            font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: var(--transition);
+        }
+        .user-profile-badge:hover { border-color: var(--primary); }
+        .user-initial-avatar { width: 30px; height: 30px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800; flex-shrink: 0; }
+        
+        .profile-dropdown {
+            display: none; position: absolute; right: 0; top: 45px; background: #ffffff;
+            border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1); width: 200px; padding: 0.5rem; z-index: 1100;
+        }
+        .profile-dropdown.show { display: block; animation: fadeInDropdown 0.2s ease; }
+        @keyframes fadeInDropdown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .dropdown-header { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 0.25rem; }
+        .dropdown-header span { display: block; font-size: 0.75rem; color: var(--text-muted); }
+        .dropdown-header b { font-size: 0.9rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.65rem 1rem;
+            background: none; border: none; font-size: 0.88rem; font-weight: 700; color: #ef4444;
+            cursor: pointer; border-radius: var(--radius-md); transition: var(--transition); text-align: left;
+        }
+        .dropdown-item:hover { background: rgba(239, 68, 68, 0.08); }
+
+        .event-container { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; width: 100%; }
+        
+        .wallet-card { 
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); 
+            border: 1px solid var(--border-subtle); 
+            border-radius: var(--radius-xl); 
+            padding: 2rem; 
+            box-shadow: var(--shadow-card); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .wallet-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; right: 0; 
+            height: 5px; 
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-purple) 100%); 
+        }
+        .wallet-info h3 { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; }
+        .wallet-info .balance { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-top: 0.25rem; }
+
+        .tabs { display: flex; background: var(--bg-card); border-radius: var(--radius-lg); padding: 6px; border: 1px solid var(--border-subtle); box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .tab-btn { flex: 1; background: none; border: none; padding: 0.75rem; font-weight: 700; color: var(--text-muted); cursor: pointer; border-radius: var(--radius-md); transition: var(--transition); font-size: 0.9rem; }
+        .tab-btn.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2); }
+
+        /* KATEGORI FILTER PILLS */
+        .category-filter-container {
+            display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem;
+            scrollbar-width: none;
+        }
+        .category-filter-container::-webkit-scrollbar { display: none; }
+        
+        .filter-pill {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            padding: 0.5rem 1.1rem; border-radius: var(--radius-full); font-size: 0.85rem;
+            font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; transition: var(--transition);
+        }
+        .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-pill.active { background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); color: white; border-color: transparent; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+
+        .section-content { display: none; }
+        .section-content.active { display: block; animation: fadeInSec 0.3s ease; }
+        @keyframes fadeInSec { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* KARTU MISI YANG SANGAT RAPI & PRESISI */
+        .task-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 1.25rem; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); transition: var(--transition); }
+        .task-card:hover { border-color: var(--border-medium); box-shadow: 0 8px 25px rgba(79, 70, 229, 0.08); }
+        .task-img-container { width: 100%; height: 180px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .task-img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .task-card:hover .task-img-container img { transform: scale(1.03); }
+        .task-body { padding: 1.5rem; }
+        
+        /* HEADER MISI & NOMINAL REWARD DISUSUN DENGAN FLEXBOX PRESISI */
+        .task-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; gap: 1rem; }
+        .task-title { font-size: 1.05rem; font-weight: 800; color: var(--text-main); flex: 1; line-height: 1.4; }
+        
+        .task-reward { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center;
+            white-space: nowrap; 
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); 
+            color: #047857; 
+            padding: 0.35rem 0.85rem; 
+            border-radius: var(--radius-full); 
+            font-size: 0.85rem; 
+            font-weight: 800; 
+            border: 1px solid #a7f3d0; 
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1); 
+            flex-shrink: 0;
+            line-height: 1.2;
+        }
+        
+        .task-desc { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
+        
+        .platform-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+        .platform-badge.whatsapp { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+        .platform-badge.instagram { background: #fdf2f8; color: #db2777; border: 1px solid #fbcfe8; }
+        .platform-badge.tiktok { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+        .platform-badge.facebook { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+        .platform-badge.lainnya { background: #fef3c7; color: #d97706; border: 1px solid #fde68a; }
+
+        .post-text-box { background: #f8fafc; border: 1px dashed var(--border-medium); border-radius: var(--radius-md); padding: 0.85rem; font-size: 0.85rem; margin-bottom: 1.25rem; }
+        .post-text-box p { color: var(--text-muted); font-weight: 700; margin-bottom: 0.25rem; }
+        .post-text-box textarea { width: 100%; background: transparent; border: none; resize: none; font-family: inherit; font-size: 0.85rem; color: var(--text-main); outline: none; }
+        
+        /* TOMBOL AKSI KECIL & RAPI */
+        .task-action { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+        .task-action .btn {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            box-shadow: none;
+            letter-spacing: 0.2px;
+        }
+        .task-action .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+        .task-action .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            border-color: var(--border-medium);
+        }
+        .task-action .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
         }
 
-        /* Platform Badges */
-        .badge-whatsapp { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
-        .badge-instagram { background: #fdf2f8; color: #db2777; border: 1px solid #fbcfe8; }
-        .badge-tiktok { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-        .badge-facebook { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
-        .badge-lainnya { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+        .history-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .history-info h4 { font-size: 1rem; font-weight: 800; margin-bottom: 0.25rem; color: var(--text-main); }
+        .history-info p { font-size: 0.85rem; color: var(--text-muted); }
+        .history-status { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+        .status-badge { font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.7rem; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-badge.pending { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .status-badge.approved { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .status-badge.rejected { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .history-reward-add { font-size: 0.95rem; font-weight: 800; color: #059669; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(5px); justify-content: center; align-items: center; padding: 1.5rem; z-index: 9999; }
+        .modal-content { background: var(--bg-card); width: 100%; max-width: 460px; padding: 2rem; border-radius: var(--radius-xl); box-shadow: 0 20px 35px rgba(0,0,0,0.15); border: 1px solid var(--border-subtle); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+        .modal-header h3 { font-size: 1.15rem; font-weight: 800; }
+        .close-btn { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .close-btn:hover { background: #e2e8f0; color: var(--text-main); }
+        .form-group { margin-bottom: 1.25rem; text-align: left; }
+        .form-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main); }
+        .form-control { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border-medium); border-radius: var(--radius-md); font-size: 0.95rem; background-color: var(--bg-body); color: var(--text-main); outline: none; transition: var(--transition); }
+        .form-control:focus { border-color: var(--primary); background-color: #ffffff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+        
+        .footer-simple { text-align: center; padding: 3rem 0; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); margin-top: 4rem; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
     </style>
 </head>
-<body class="bg-mesh-grid min-h-screen flex flex-col pb-20 md:pb-0">
+<body>
 
-    <!-- STICKY GLASS NAVBAR -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 transition-all">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
-            <a href="https://sitenexs.com" class="flex items-center gap-3 group">
-                <div class="relative">
-                    <img src="https://sitenexs.com/assets/logo/logo.png" 
-                         onerror="this.src='https://placehold.co/80x80/4f46e5/ffffff?text=SN'" 
-                         alt="SiteNexs Logo" 
-                         class="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-100 shadow-sm group-hover:scale-105 transition-transform">
-                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent leading-none">
-                        SiteNexs
-                    </span>
-                    <span class="text-[11px] font-semibold text-slate-400 tracking-wide mt-0.5">Event & Rewards</span>
-                </div>
+    <header id="navbar">
+        <div class="container nav-container">
+            <a href="https://sitenexs.com" class="logo">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo" class="logo-img">
+                <span class="logo-text">SiteNexs</span>
             </a>
-
-            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-                <a href="https://sitenexs.com/#demo-produk" class="hover:text-indigo-600 transition-colors">Demo</a>
-                <a href="https://sitenexs.com/#solusi-digital" class="hover:text-indigo-600 transition-colors">Solusi</a>
-                <a href="https://sitenexs.com/#harga" class="hover:text-indigo-600 transition-colors">Harga</a>
-                <a href="https://sitenexs.com/#tentang" class="hover:text-indigo-600 transition-colors">Tentang Kami</a>
+            <nav class="nav-links">
+                <a href="https://sitenexs.com/#demo-produk">Demo</a>
+                <a href="https://sitenexs.com/#solusi-digital">Solusi</a>
+                <a href="https://sitenexs.com/#harga">Harga</a>
+                <a href="https://sitenexs.com/#tentang">Tentang Kami</a>
             </nav>
-
             <div id="authNavContainer">
-                <a href="sign-in.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md shadow-indigo-500/20 transition-all active:scale-95">
-                    <i class="fas fa-sign-in-alt text-xs"></i>
-                    <span>Masuk</span>
-                </a>
+                <a href="sign-in.html" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Masuk</a>
             </div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT CONTAINER -->
-    <main class="flex-1 pt-24 sm:pt-28 pb-12 px-4 sm:px-6">
-        <div class="max-w-2xl mx-auto space-y-6">
-
-            <!-- HERO & EXECUTIVE WALLET CARD -->
-            <section class="executive-wallet rounded-3xl p-6 sm:p-8 text-white shadow-wallet border border-indigo-400/20">
-                <!-- Subtle Decorative Grid Overlay -->
-                <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 18px 18px;"></div>
-                
-                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                    <div class="space-y-2">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-indigo-100">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span>Saldo Reward Anda</span>
-                        </div>
-                        
-                        <div class="flex items-baseline gap-2 pt-1">
-                            <h1 id="userBalance" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">
-                                Rp 0
-                            </h1>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-3 pt-1 text-xs text-indigo-200/90 font-medium">
-                            <span class="inline-flex items-center gap-1.5">
-                                <i class="fas fa-check-circle text-emerald-400"></i>
-                                <span id="completedCountBadge">0 Misi Selesai</span>
-                            </span>
-                            <span class="text-indigo-400/50">&bull;</span>
-                            <span class="inline-flex items-center gap-1.5">
-                                <i class="fas fa-bolt text-amber-300"></i>
-                                <span>Pencairan Cepat</span>
-                            </span>
-                        </div>
+    <section class="page-section bg-gradient-soft bg-grid-pattern" style="padding-top: 120px;">
+        <div class="container">
+            <div class="event-container">
+                <div class="wallet-card">
+                    <div class="wallet-info">
+                        <h3>Saldo Reward Anda</h3>
+                        <div class="balance" id="userBalance">Rp 0</div>
                     </div>
+                    <button class="btn btn-primary" onclick="showWithdrawModal()"><i class="fas fa-wallet"></i> Tarik Saldo</button>
+                </div>
 
-                    <div class="flex sm:flex-col items-stretch sm:items-end justify-between gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
-                        <button onclick="showWithdrawModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white text-indigo-950 font-extrabold text-sm shadow-lg shadow-black/20 hover:bg-emerald-50 hover:text-emerald-900 transition-all active:scale-95 cursor-pointer">
-                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
-                                <i class="fas fa-wallet"></i>
-                            </span>
-                            <span>Tarik Saldo</span>
-                        </button>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('tasks')"><i class="fas fa-tasks"></i> Misi Tersedia</button>
+                    <button class="tab-btn" onclick="switchTab('history')"><i class="fas fa-history"></i> Riwayat</button>
+                </div>
+
+                <!-- KATEGORI FILTER SOSMED -->
+                <div id="filterCategoryContainer" style="display: block;">
+                    <div class="category-filter-container">
+                        <button class="filter-pill active" onclick="filterMissions('all', this)">Semua Misi</button>
+                        <button class="filter-pill" onclick="filterMissions('instagram', this)"><i class="fab fa-instagram"></i> Instagram</button>
+                        <button class="filter-pill" onclick="filterMissions('whatsapp', this)"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                        <button class="filter-pill" onclick="filterMissions('tiktok', this)"><i class="fab fa-tiktok"></i> TikTok</button>
+                        <button class="filter-pill" onclick="filterMissions('facebook', this)"><i class="fab fa-facebook"></i> Facebook</button>
+                        <button class="filter-pill" onclick="filterMissions('lainnya', this)"><i class="fas fa-globe"></i> Lainnya</button>
                     </div>
                 </div>
-            </section>
 
-            <!-- NAVIGATION TABS (DESKTOP & TABLET) -->
-            <div class="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-soft flex items-center gap-1.5">
-                <button class="tab-btn active flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition-all cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20" onclick="switchTab('tasks')">
-                    <i class="fas fa-rocket"></i>
-                    <span>Misi Tersedia</span>
-                    <span id="availableMissionCount" class="ml-1 px-2 py-0.5 text-[11px] rounded-full bg-white/20 text-white font-extrabold">0</span>
-                </button>
-                <button class="tab-btn flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-all cursor-pointer" onclick="switchTab('history')">
-                    <i class="fas fa-clock-rotate-left"></i>
-                    <span>Riwayat</span>
-                </button>
-            </div>
-
-            <!-- CATEGORY FILTER PILLS -->
-            <div id="filterCategoryContainer" class="block">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <button class="filter-pill active inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-slate-900 text-white shadow-sm" onclick="filterMissions('all', this)">
-                        <i class="fas fa-layer-group"></i>
-                        <span>Semua Misi</span>
-                    </button>
-                    <button class="filter-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-pink-300 hover:text-pink-600" onclick="filterMissions('instagram', this)">
-                        <i class="fab fa-instagram text-pink-500"></i>
-                        <span>Instagram</span>
-                    </button>
-                    <button class="filter-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-600" onclick="filterMissions('whatsapp', this)">
-                        <i class="fab fa-whatsapp text-emerald-500"></i>
-                        <span>WhatsApp</span>
-                    </button>
-                    <button class="filter-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-slate-400 hover:text-slate-900" onclick="filterMissions('tiktok', this)">
-                        <i class="fab fa-tiktok text-slate-800"></i>
-                        <span>TikTok</span>
-                    </button>
-                    <button class="filter-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-blue-600" onclick="filterMissions('facebook', this)">
-                        <i class="fab fa-facebook text-blue-600"></i>
-                        <span>Facebook</span>
-                    </button>
-                    <button class="filter-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-amber-300 hover:text-amber-600" onclick="filterMissions('lainnya', this)">
-                        <i class="fas fa-globe text-amber-500"></i>
-                        <span>Lainnya</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- AVAILABLE MISSIONS SECTION -->
-            <div id="tasksSection" class="section-content active space-y-4">
-                <!-- Skeleton Loader -->
-                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft text-center space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-xl">
-                        <i class="fas fa-circle-notch fa-spin"></i>
+                <div id="tasksSection" class="section-content active">
+                    <div class="task-card" style="text-align: center; color: var(--text-muted); padding: 3rem 1.5rem;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 0.75rem; display: block; color: var(--primary);"></i> Memuat misi...
                     </div>
-                    <p class="text-sm font-semibold text-slate-500">Menyiapkan daftar misi terbaik untuk Anda...</p>
                 </div>
-            </div>
 
-            <!-- HISTORY SECTION -->
-            <div id="historySection" class="section-content">
-                <div id="historyListContainer" class="space-y-3">
-                    <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft text-center space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-xl">
-                            <i class="fas fa-circle-notch fa-spin"></i>
-                        </div>
-                        <p class="text-sm font-semibold text-slate-500">Memuat riwayat pengerjaan misi...</p>
+                <div id="historySection" class="section-content">
+                    <div id="historyListContainer">
+                        <div class="task-card" style="text-align: center; color: var(--text-muted); padding: 3rem 1.5rem;">Memuat riwayat...</div>
                     </div>
                 </div>
             </div>
-
         </div>
-    </main>
+    </section>
 
-    <!-- FOOTER -->
-    <footer class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 border-t border-slate-200/70 text-center">
-        <p class="text-xs sm:text-sm font-medium text-slate-400">
-            &copy; 2026 <span class="font-bold text-slate-600">SiteNexs</span>. Mitra Transformasi Digital UMKM Indonesia.
-        </p>
-    </footer>
+    <div class="container"><div class="footer-simple">&copy; 2026 Sitenexs. All rights reserved.</div></div>
 
-    <!-- MOBILE BOTTOM NAVIGATION BAR -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-xl border-t border-slate-200/80 px-6 py-2 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
-        <button id="mobileNavTasks" onclick="switchTab('tasks')" class="flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-indigo-600 font-bold text-xs transition-colors">
-            <i class="fas fa-rocket text-base"></i>
-            <span>Misi</span>
-        </button>
-        <button onclick="showWithdrawModal()" class="flex flex-col items-center justify-center -mt-6 w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30 border-4 border-slate-50 active:scale-95 transition-transform">
-            <i class="fas fa-wallet text-base"></i>
-        </button>
-        <button id="mobileNavHistory" onclick="switchTab('history')" class="flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-slate-400 font-bold text-xs transition-colors">
-            <i class="fas fa-clock-rotate-left text-base"></i>
-            <span>Riwayat</span>
-        </button>
-    </nav>
-
-    <!-- MODAL: KUMPUL BUKTI TUGAS -->
-    <div class="modal-backdrop" id="submitModal" onclick="if(event.target === this) closeSubmitModal()">
-        <div class="modal-card bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 relative max-h-[92vh] overflow-y-auto">
-            <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
-                <div>
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-1">Verifikasi Misi</span>
-                    <h3 id="modalTaskTitle" class="text-lg font-extrabold text-slate-900 leading-snug">Kumpul Bukti Tugas</h3>
-                </div>
-                <button onclick="closeSubmitModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
-                    <i class="fas fa-times"></i>
-                </button>
+    <div class="modal" id="submitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTaskTitle">Kumpul Bukti Tugas</h3>
+                <button class="close-btn" onclick="closeSubmitModal()"><i class="fas fa-times"></i></button>
             </div>
-
-            <div class="space-y-4 mt-5">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                        Akun / Username Anda <span class="text-rose-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm">
-                            <i class="fas fa-at"></i>
-                        </span>
-                        <input type="text" id="taskInput" class="w-full pl-9 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all" placeholder="Contoh: @username_anda" required>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                        Link Postingan / Catatan Tambahan
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm">
-                            <i class="fas fa-link"></i>
-                        </span>
-                        <input type="text" id="proofLink" class="w-full pl-9 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all" placeholder="Tempel link postingan atau catatan">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                        Screenshot Bukti <span class="text-rose-500">*Wajib</span>
-                    </label>
-                    
-                    <!-- Modern Dropzone File Upload -->
-                    <label for="proofImageFile" id="dropzoneArea" class="flex flex-col items-center justify-center w-full min-h-[130px] border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/30 rounded-2xl p-4 cursor-pointer transition-all text-center group">
-                        <div id="uploadPlaceholder" class="space-y-1.5">
-                            <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
-                                <i class="fas fa-cloud-upload-alt text-lg"></i>
-                            </div>
-                            <p class="text-xs font-bold text-slate-700">Klik untuk pilih gambar screenshot</p>
-                            <p class="text-[11px] text-slate-400">Format JPG, PNG, atau WEBP</p>
-                        </div>
-                        <div id="imagePreviewWrapper" class="hidden w-full">
-                            <img id="proofPreviewImg" src="" alt="Preview Bukti" class="max-h-40 mx-auto rounded-xl object-contain shadow-sm border border-slate-200">
-                            <p id="proofFileName" class="text-[11px] font-semibold text-indigo-600 mt-2 truncate"></p>
-                        </div>
-                        <input type="file" id="proofImageFile" class="hidden" accept="image/*" required onchange="handlePreviewImage(this)">
-                    </label>
-                </div>
-
-                <button id="submitTaskBtn" onclick="submitTask()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer mt-2">
-                    <i class="fas fa-paper-plane"></i>
-                    <span>Kirim Bukti ke Admin</span>
-                </button>
+            <div class="form-group">
+                <label>Akun / Username Anda</label>
+                <input type="text" id="taskInput" class="form-control" placeholder="Masukkan username Anda" required>
             </div>
+            <div class="form-group">
+                <label>Link Postingan / Keterangan Bukti</label>
+                <input type="text" id="proofLink" class="form-control" placeholder="Contoh link atau catatan">
+            </div>
+            <div class="form-group">
+                <label>Upload Screenshot Bukti <span style="color: #ef4444;">*Wajib</span></label>
+                <input type="file" id="proofImageFile" class="form-control" accept="image/*" required>
+            </div>
+            <button class="btn btn-primary btn-block" id="submitTaskBtn" onclick="submitTask()">
+                <i class="fas fa-check-circle"></i> Kirim Bukti ke Admin
+            </button>
         </div>
     </div>
 
-    <!-- MODAL: TARIK SALDO -->
-    <div class="modal-backdrop" id="withdrawModal" onclick="if(event.target === this) closeWithdrawModal()">
-        <div class="modal-card bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100">
-            <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
-                <div>
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full mb-1">Pencairan Dana</span>
-                    <h3 class="text-lg font-extrabold text-slate-900">Tarik Saldo Reward</h3>
-                </div>
-                <button onclick="closeWithdrawModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer">
-                    <i class="fas fa-times"></i>
-                </button>
+    <div class="modal" id="withdrawModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tarik Saldo Reward</h3>
+                <button class="close-btn" onclick="closeWithdrawModal()"><i class="fas fa-times"></i></button>
             </div>
-
-            <div class="space-y-4 mt-5">
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-500">Saldo Tersedia</span>
-                    <span id="modalBalanceDisplay" class="text-base font-extrabold text-indigo-600">Rp 0</span>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Metode Penarikan</label>
-                    <select id="withdrawMethod" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all">
-                        <option value="DANA">DANA E-Wallet</option>
-                        <option value="OVO">OVO / GoPay</option>
-                        <option value="BCA">Bank BCA</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nomor Akun / Rekening Tujuan</label>
-                    <input type="text" id="accountNumber" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all" placeholder="Contoh: 085177137899">
-                </div>
-
-                <button onclick="processWithdraw()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer mt-2">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Ajukan Penarikan</span>
-                </button>
+            <div class="form-group">
+                <label>Metode Penarikan</label>
+                <select class="form-control" id="withdrawMethod">
+                    <option value="DANA">DANA E-Wallet</option>
+                    <option value="OVO">OVO / GoPay</option>
+                    <option value="BCA">Bank BCA</option>
+                </select>
             </div>
+            <div class="form-group">
+                <label>Nomor Akun / Rekening Tujuan</label>
+                <input type="text" id="accountNumber" class="form-control" placeholder="Contoh: 085177137899">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="processWithdraw()">Ajukan Penarikan</button>
         </div>
     </div>
 
-    <!-- MODAL: KONFIRMASI KELUAR (Menggantikan confirm() native browser) -->
-    <div class="modal-backdrop" id="logoutConfirmModal" onclick="if(event.target === this) closeLogoutModal()">
-        <div class="modal-card bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-100 text-center">
-            <div class="w-14 h-14 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto text-2xl mb-4">
-                <i class="fas fa-sign-out-alt"></i>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">Keluar dari Akun?</h3>
-            <p class="text-sm text-slate-500 mt-1.5">Anda perlu masuk kembali untuk mengumpulkan tugas dan melihat saldo reward Anda.</p>
-            <div class="flex items-center gap-3 mt-6">
-                <button onclick="closeLogoutModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors cursor-pointer">
-                    Batal
-                </button>
-                <button onclick="confirmLogoutAction()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-600/20 transition-colors cursor-pointer">
-                    Ya, Keluar
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="sitenexs-toast bg-white border border-slate-200/90 shadow-xl rounded-2xl p-4 flex items-center gap-3.5 max-w-xs sm:max-w-sm">
-        <div id="toastIconWrapper" class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-lg">
-            <i id="toastIcon" class="fas fa-check-circle"></i>
-        </div>
-        <div>
-            <h4 id="toastTitle" class="text-sm font-extrabold text-slate-900">Berhasil!</h4>
-            <p id="toastDesc" class="text-xs font-medium text-slate-500 mt-0.5">Aksi berhasil diproses.</p>
+    <div class="sitenexs-toast" id="toast">
+        <div class="sitenexs-toast-icon" style="color: var(--accent-emerald);"><i class="fas fa-check-circle"></i></div>
+        <div class="sitenexs-toast-text">
+            <h4 id="toastTitle">Berhasil!</h4>
+            <p id="toastDesc">Aksi berhasil diproses.</p>
         </div>
     </div>
 
@@ -495,29 +373,6 @@
         let allMissionsCache = [];
         let currentFilter = 'all';
 
-        // Image preview handler in submit modal
-        window.handlePreviewImage = function(input) {
-            const placeholder = document.getElementById('uploadPlaceholder');
-            const previewWrapper = document.getElementById('imagePreviewWrapper');
-            const previewImg = document.getElementById('proofPreviewImg');
-            const fileNameEl = document.getElementById('proofFileName');
-
-            if (input.files && input.files[0]) {
-                const file = input.files[0];
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    previewImg.src = e.target.result;
-                    fileNameEl.innerText = file.name;
-                    placeholder.classList.add('hidden');
-                    previewWrapper.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            } else {
-                placeholder.classList.remove('hidden');
-                previewWrapper.classList.add('hidden');
-            }
-        }
-
         async function fetchUserBalance(uid) {
             try {
                 if (uid && !uid.startsWith('device_')) {
@@ -533,10 +388,7 @@
             } catch (e) {
                 currentBalance = Number(localStorage.getItem('sitenexs_balance')) || 0;
             }
-            const formatted = 'Rp ' + currentBalance.toLocaleString('id-ID');
-            document.getElementById('userBalance').innerText = formatted;
-            const modalBal = document.getElementById('modalBalanceDisplay');
-            if (modalBal) modalBal.innerText = formatted;
+            document.getElementById('userBalance').innerText = 'Rp ' + currentBalance.toLocaleString('id-ID');
         }
 
         onAuthStateChanged(auth, async (user) => {
@@ -556,32 +408,25 @@
 
                 const initial = displayName.charAt(0).toUpperCase();
                 authContainer.innerHTML = `
-                    <div class="user-profile-wrapper relative">
-                        <button onclick="toggleProfileDropdown()" title="${displayName}" class="inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-indigo-400 shadow-xs transition-all cursor-pointer">
-                            <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">
-                                ${initial}
+                    <div class="user-profile-wrapper">
+                        <div class="user-profile-badge" onclick="toggleProfileDropdown()" title="${displayName}">
+                            <div class="user-initial-avatar">${initial}</div>
+                            <span>${displayName.split(' ')[0]} <i class="fas fa-chevron-down" style="font-size: 0.75rem; margin-left: 2px;"></i></span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="dropdown-header">
+                                <span>Masuk sebagai:</span>
+                                <b>${displayName}</b>
                             </div>
-                            <span class="text-xs sm:text-sm font-bold text-slate-800">${displayName.split(' ')[0]}</span>
-                            <i class="fas fa-chevron-down text-[10px] text-slate-400"></i>
-                        </button>
-                        <div class="profile-dropdown absolute right-0 top-12 w-52 bg-white border border-slate-200/90 rounded-2xl shadow-xl p-1.5 z-50" id="profileDropdown">
-                            <div class="px-3.5 py-2.5 border-b border-slate-100 mb-1">
-                                <span class="block text-[11px] font-medium text-slate-400">Masuk sebagai:</span>
-                                <b class="block text-xs font-extrabold text-slate-800 truncate mt-0.5">${displayName}</b>
-                            </div>
-                            <button onclick="handleLogout()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer text-left">
-                                <i class="fas fa-sign-out-alt"></i>
-                                <span>Keluar Akun</span>
+                            <button class="dropdown-item" onclick="handleLogout()">
+                                <i class="fas fa-sign-out-alt"></i> Keluar Akun
                             </button>
                         </div>
                     </div>
                 `;
             } else {
                 authContainer.innerHTML = `
-                    <a href="sign-in.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md shadow-indigo-500/20 transition-all active:scale-95">
-                        <i class="fas fa-sign-in-alt text-xs"></i>
-                        <span>Masuk</span>
-                    </a>
+                    <a href="sign-in.html" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Masuk</a>
                 `;
             }
             await fetchUserBalance(currentUserUid);
@@ -601,25 +446,18 @@
             }
         });
 
-        window.handleLogout = function() {
-            document.getElementById('logoutConfirmModal').style.display = 'flex';
-        }
-
-        window.closeLogoutModal = function() {
-            document.getElementById('logoutConfirmModal').style.display = 'none';
-        }
-
-        window.confirmLogoutAction = async function() {
-            closeLogoutModal();
-            try {
-                await signOut(auth);
-                localStorage.removeItem('sitenexs_logged_in');
-                localStorage.removeItem('sitenexs_uid');
-                localStorage.removeItem('sitenexs_balance');
-                showToast('Berhasil Keluar', 'Anda telah keluar dari akun.');
-                setTimeout(() => { window.location.reload(); }, 1000);
-            } catch (e) {
-                showToast('Gagal', 'Gagal keluar akun.', 'error');
+        window.handleLogout = async function() {
+            if (confirm('Apakah Anda yakin ingin keluar dari akun?')) {
+                try {
+                    await signOut(auth);
+                    localStorage.removeItem('sitenexs_logged_in');
+                    localStorage.removeItem('sitenexs_uid');
+                    localStorage.removeItem('sitenexs_balance');
+                    showToast('Berhasil Keluar', 'Anda telah keluar dari akun.');
+                    setTimeout(() => { window.location.reload(); }, 1000);
+                } catch (e) {
+                    showToast('Gagal', 'Gagal keluar akun.', 'error');
+                }
             }
         }
 
@@ -630,26 +468,18 @@
             try {
                 const missionsSnap = await getDocs(collection(db, "missions"));
                 if (missionsSnap.empty) {
-                    document.getElementById('availableMissionCount').innerText = '0';
-                    tasksSection.innerHTML = renderEmptyState('fa-inbox', 'Belum Ada Misi', 'Saat ini belum ada misi media sosial yang tersedia. Cek kembali nanti!');
+                    tasksSection.innerHTML = '<div class="task-card" style="text-align: center; color: var(--text-muted); padding: 3rem 1.5rem;">Belum ada misi tersedia saat ini.</div>';
                     return;
                 }
 
                 let submittedMissionIds = [];
-                let approvedCount = 0;
                 const subSnap = await getDocs(collection(db, "submissions"));
                 subSnap.forEach(sDoc => {
                     const sData = sDoc.data();
-                    if (sData.uid === currentUserUid) {
-                        if (sData.status === 'approved') approvedCount++;
-                        if (sData.status === 'approved' || sData.status === 'pending') {
-                            submittedMissionIds.push(sData.missionId);
-                        }
+                    if (sData.uid === currentUserUid && (sData.status === 'approved' || sData.status === 'pending')) {
+                        submittedMissionIds.push(sData.missionId);
                     }
                 });
-
-                const completedBadge = document.getElementById('completedCountBadge');
-                if (completedBadge) completedBadge.innerText = `${approvedCount} Misi Selesai`;
 
                 allMissionsCache = [];
                 missionsSnap.forEach((docSnap) => {
@@ -659,36 +489,16 @@
                     }
                 });
 
-                document.getElementById('availableMissionCount').innerText = allMissionsCache.length;
                 renderFilteredMissions();
             } catch (error) {
-                tasksSection.innerHTML = renderEmptyState('fa-exclamation-triangle', 'Gagal Memuat Misi', 'Terjadi gangguan koneksi saat mengambil data misi.', true);
+                tasksSection.innerHTML = '<div class="task-card" style="text-align: center; color: red; padding: 3rem 1.5rem;">Gagal memuat misi.</div>';
             }
-        }
-
-        function renderEmptyState(icon, title, subtitle, isError = false) {
-            const iconBg = isError ? 'bg-rose-50 text-rose-500' : 'bg-indigo-50 text-indigo-500';
-            return `
-                <div class="bg-white rounded-3xl p-10 border border-slate-200/80 shadow-soft text-center">
-                    <div class="w-16 h-16 rounded-2xl ${iconBg} flex items-center justify-center mx-auto text-2xl mb-4">
-                        <i class="fas ${icon}"></i>
-                    </div>
-                    <h4 class="text-base font-extrabold text-slate-900">${title}</h4>
-                    <p class="text-xs sm:text-sm text-slate-500 max-w-xs mx-auto mt-1.5 leading-relaxed">${subtitle}</p>
-                </div>
-            `;
         }
 
         window.filterMissions = function(platform, btnElement) {
             currentFilter = platform;
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                btn.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
-            });
-            if (btnElement) {
-                btnElement.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
-                btnElement.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-sm');
-            }
+            document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
             renderFilteredMissions();
         }
 
@@ -702,98 +512,57 @@
             }
 
             if (filtered.length === 0) {
-                tasksSection.innerHTML = renderEmptyState('fa-filter', 'Misi Tidak Ditemukan', 'Tidak ada misi tersedia untuk kategori platform ini.');
+                tasksSection.innerHTML = '<div class="task-card" style="text-align: center; color: var(--text-muted); padding: 3rem 1.5rem;">Tidak ada misi tersedia untuk kategori ini.</div>';
                 return;
             }
 
             let html = '';
             filtered.forEach(m => {
                 const rewardFormatted = Number(m.reward || 0).toLocaleString('id-ID');
-                const platform = (m.platform || 'lainnya').toLowerCase();
-                let iconClass = 'fas fa-globe';
-                let badgeClass = 'badge-lainnya';
+                const platform = m.platform || 'lainnya';
+                let iconClass = 'fa-globe';
+                if (platform === 'instagram') iconClass = 'fab fa-instagram';
+                else if (platform === 'whatsapp') iconClass = 'fab fa-whatsapp';
+                else if (platform === 'tiktok') iconClass = 'fab fa-tiktok';
+                else if (platform === 'facebook') iconClass = 'fab fa-facebook';
 
-                if (platform === 'instagram') { iconClass = 'fab fa-instagram'; badgeClass = 'badge-instagram'; }
-                else if (platform === 'whatsapp') { iconClass = 'fab fa-whatsapp'; badgeClass = 'badge-whatsapp'; }
-                else if (platform === 'tiktok') { iconClass = 'fab fa-tiktok'; badgeClass = 'badge-tiktok'; }
-                else if (platform === 'facebook') { iconClass = 'fab fa-facebook'; badgeClass = 'badge-facebook'; }
-
-                let imgHtml = m.imageUrl ? `
-                    <div class="w-full h-48 bg-slate-100 overflow-hidden relative">
-                        <img src="${m.imageUrl}" onerror="this.parentElement.style.display='none'" alt="${m.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                ` : '';
-
+                let imgHtml = m.imageUrl ? `<div class="task-img-container"><img src="${m.imageUrl}" alt="${m.title}"></div>` : '';
                 let postTextBox = m.postText ? `
-                    <div class="bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-3.5 my-4">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                                <i class="fas fa-quote-left text-indigo-500"></i> Caption Wajib
-                            </span>
-                            <button type="button" onclick="copyPostText('text_${m.id}', this)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 hover:border-indigo-200 text-[11px] font-bold shadow-2xs transition-all cursor-pointer">
-                                <i class="fas fa-copy"></i> <span>Salin Teks</span>
-                            </button>
-                        </div>
-                        <textarea rows="2" readonly id="text_${m.id}" class="w-full bg-transparent border-none resize-none text-xs sm:text-sm text-slate-700 font-medium focus:outline-none leading-relaxed">${m.postText}</textarea>
+                    <div class="post-text-box">
+                        <p><i class="fas fa-quote-left"></i> Caption:</p>
+                        <textarea rows="2" readonly id="text_${m.id}">${m.postText}</textarea>
+                        <button class="btn btn-secondary btn-sm" style="margin-top: 0.4rem; width: 100%; font-size: 0.75rem; padding: 0.35rem;" onclick="copyPostText('text_${m.id}')"><i class="fas fa-copy"></i> Salin Teks</button>
                     </div>
                 ` : '';
 
                 html += `
-                    <article class="group bg-white rounded-3xl border border-slate-200/80 shadow-soft hover:shadow-card-hover hover:border-indigo-200 transition-all duration-300 overflow-hidden">
+                    <div class="task-card">
                         ${imgHtml}
-                        <div class="p-5 sm:p-6">
-                            <div class="flex items-center justify-between gap-3 mb-3">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${badgeClass}">
-                                    <i class="${iconClass}"></i> ${platform}
-                                </span>
-                                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 font-extrabold text-xs sm:text-sm shadow-2xs">
-                                    <i class="fas fa-coins text-emerald-500 text-xs"></i>
-                                    <span>+Rp ${rewardFormatted}</span>
-                                </div>
+                        <div class="task-body">
+                            <span class="platform-badge ${platform}"><i class="${iconClass}"></i> ${platform}</span>
+                            <div class="task-header">
+                                <div class="task-title">${m.title}</div>
+                                <div class="task-reward">+Rp ${rewardFormatted}</div>
                             </div>
-
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-2 group-hover:text-indigo-700 transition-colors">
-                                ${m.title}
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
-                                ${m.desc}
-                            </p>
-
+                            <div class="task-desc">${m.desc}</div>
                             ${postTextBox}
-
-                            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                                <a href="${m.url || '#'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs sm:text-sm transition-colors">
-                                    <i class="fas fa-external-link-alt text-xs"></i>
-                                    <span>Buka Tautan</span>
-                                </a>
-                                <button onclick="openSubmitModal('${m.id}', '${m.title.replace(/'/g, "\\'")}', ${m.reward})" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-600/20 transition-all active:scale-[0.98] cursor-pointer">
-                                    <i class="fas fa-paper-plane text-xs"></i>
-                                    <span>Kumpul Tugas</span>
-                                </button>
+                            <div class="task-action">
+                                <a href="${m.url || '#'}" target="_blank" class="btn btn-secondary"><i class="fas fa-external-link-alt"></i> Buka Tautan</a>
+                                <button class="btn btn-primary" onclick="openSubmitModal('${m.id}', '${m.title.replace(/'/g, "\\'")}', ${m.reward})"><i class="fas fa-paper-plane"></i> Kumpul Tugas</button>
                             </div>
                         </div>
-                    </article>
+                    </div>
                 `;
             });
 
             tasksSection.innerHTML = html;
         }
 
-        window.copyPostText = function(elementId, btnEl) {
+        window.copyPostText = function(elementId) {
             const textarea = document.getElementById(elementId);
             textarea.select();
-            textarea.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-            } catch (err) {
-                if (navigator.clipboard) navigator.clipboard.writeText(textarea.value);
-            }
-            if (btnEl) {
-                const originalHtml = btnEl.innerHTML;
-                btnEl.innerHTML = '<i class="fas fa-check text-emerald-600"></i> <span class="text-emerald-600">Tersalin!</span>';
-                setTimeout(() => { btnEl.innerHTML = originalHtml; }, 1800);
-            }
-            showToast('Berhasil Disalin!', 'Teks caption siap ditempelkan.');
+            navigator.clipboard.writeText(textarea.value);
+            showToast('Berhasil Disalin!', 'Teks berhasil disalin.');
         }
 
         window.loadHistory = async function() {
@@ -809,37 +578,19 @@
                     const s = sDoc.data();
                     if (s.uid === currentUserUid) {
                         count++;
-                        let badgeStyle = 'bg-amber-50 text-amber-700 border-amber-200';
-                        let statusIcon = 'fa-hourglass-half';
-                        let statusText = 'Menunggu Verifikasi';
+                        let badgeClass = s.status === 'approved' ? 'approved' : s.status === 'rejected' ? 'rejected' : 'pending';
+                        let statusText = s.status === 'approved' ? 'Disetujui (Selesai)' : s.status === 'rejected' ? 'Ditolak Admin' : 'Menunggu Verifikasi';
 
-                        if (s.status === 'approved') {
-                            badgeStyle = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                            statusIcon = 'fa-check-circle';
-                            statusText = 'Disetujui';
-                        } else if (s.status === 'rejected') {
-                            badgeStyle = 'bg-rose-50 text-rose-700 border-rose-200';
-                            statusIcon = 'fa-times-circle';
-                            statusText = 'Ditolak Admin';
-                        }
-
-                        let rewardAdd = s.status === 'approved'
-                            ? `<div class="text-sm sm:text-base font-extrabold text-emerald-600">+Rp ${Number(s.reward).toLocaleString('id-ID')}</div>`
-                            : `<div class="text-xs font-semibold text-slate-400">Estimasi: Rp ${Number(s.reward).toLocaleString('id-ID')}</div>`;
+                        let rewardAdd = s.status === 'approved' ? `<div class="history-reward-add">+Rp ${Number(s.reward).toLocaleString('id-ID')}</div>` : `<span style="font-size: 0.82rem; color: var(--text-muted);">Estimasi: Rp ${Number(s.reward).toLocaleString('id-ID')}</span>`;
 
                         html += `
-                            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div class="space-y-1">
-                                    <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${s.missionTitle}</h4>
-                                    <p class="text-xs text-slate-500 flex items-center gap-1.5">
-                                        <i class="fas fa-user-circle text-slate-400"></i>
-                                        <span>Akun: <b class="text-slate-700">${s.username}</b></span>
-                                    </p>
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>${s.missionTitle}</h4>
+                                    <p><b>Akun:</b> ${s.username}</p>
                                 </div>
-                                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold border ${badgeStyle}">
-                                        <i class="fas ${statusIcon}"></i> ${statusText}
-                                    </span>
+                                <div class="history-status">
+                                    <span class="status-badge ${badgeClass}">${statusText}</span>
                                     ${rewardAdd}
                                 </div>
                             </div>
@@ -847,25 +598,20 @@
                     }
                 });
 
-                historyContainer.innerHTML = count === 0
-                    ? renderEmptyState('fa-history', 'Belum Ada Riwayat', 'Anda belum pernah mengumpulkan tugas misi. Ayo kerjakan misi pertama Anda!')
-                    : html;
+                historyContainer.innerHTML = count === 0 ? '<div class="task-card" style="text-align: center; color: var(--text-muted); padding: 3rem 1.5rem;">Belum ada riwayat.</div>' : html;
             } catch (err) {
-                historyContainer.innerHTML = renderEmptyState('fa-exclamation-circle', 'Gagal Memuat Riwayat', 'Terjadi kesalahan saat mengambil data riwayat.', true);
+                historyContainer.innerHTML = '<p style="text-align: center; color: red;">Gagal memuat riwayat.</p>';
             }
         }
 
         window.openSubmitModal = function(missionId, title, reward) {
             if (!currentUserUid) {
-                showToast('Perlu Masuk Akun', 'Silakan masuk terlebih dahulu untuk mengumpulkan tugas!', 'error');
-                setTimeout(() => { window.location.href = 'sign-in.html'; }, 1200);
+                alert('Silakan Masuk terlebih dahulu untuk mengumpulkan tugas!');
+                window.location.href = 'sign-in.html';
                 return;
             }
             selectedMission = { missionId, title, reward };
-            document.getElementById('modalTaskTitle').innerText = title;
-            // Reset preview
-            document.getElementById('uploadPlaceholder').classList.remove('hidden');
-            document.getElementById('imagePreviewWrapper').classList.add('hidden');
+            document.getElementById('modalTaskTitle').innerText = 'Misi: ' + title;
             document.getElementById('submitModal').style.display = 'flex';
         }
 
@@ -902,17 +648,11 @@
             const fileInput = document.getElementById('proofImageFile');
             const submitBtn = document.getElementById('submitTaskBtn');
 
-            if (!taskInput) {
-                showToast('Data Belum Lengkap', 'Masukkan username akun Anda terlebih dahulu!', 'error');
-                return;
-            }
-            if (!fileInput.files || !fileInput.files[0]) {
-                showToast('Screenshot Wajib', 'Mohon unggah gambar screenshot bukti!', 'error');
-                return;
-            }
+            if (!taskInput) { alert('Masukkan username Anda!'); return; }
+            if (!fileInput.files || !fileInput.files[0]) { alert('Wajib mengunggah screenshot!'); return; }
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Mengirim Bukti...</span>';
+            submitBtn.innerHTML = 'Mengirim...';
 
             try {
                 let proofImageUrl = await compressImage(fileInput.files[0], 600, 0.7);
@@ -929,43 +669,31 @@
                 });
 
                 closeSubmitModal();
-                showToast('Tugas Terkirim!', 'Bukti berhasil dikirim ke admin untuk verifikasi.');
+                showToast('Tugas Terkirim!', 'Bukti berhasil dikirim.');
                 document.getElementById('taskInput').value = '';
                 document.getElementById('proofLink').value = '';
                 fileInput.value = '';
                 fetchMissions();
                 loadHistory();
             } catch (err) {
-                showToast('Gagal Mengirim', 'Terjadi kesalahan saat menyimpan bukti.', 'error');
+                showToast('Gagal', 'Terjadi kesalahan.', 'error');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Kirim Bukti ke Admin</span>';
+                submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Kirim Bukti ke Admin';
             }
         }
 
         window.showWithdrawModal = function() {
-            if (currentBalance <= 0) {
-                showToast('Saldo Kosong', 'Saldo reward Anda masih Rp 0!', 'error');
-                return;
-            }
+            if (currentBalance <= 0) { showToast('Saldo Kosong', 'Saldo masih Rp 0!', 'error'); return; }
             document.getElementById('withdrawModal').style.display = 'flex';
         }
-        window.closeWithdrawModal = function() {
-            document.getElementById('withdrawModal').style.display = 'none';
-        }
+        window.closeWithdrawModal = function() { document.getElementById('withdrawModal').style.display = 'none'; }
         window.processWithdraw = function() {
-            const accNum = document.getElementById('accountNumber').value.trim();
-            if (!accNum) {
-                showToast('Nomor Tujuan Kosong', 'Masukkan nomor e-wallet atau rekening tujuan!', 'error');
-                return;
-            }
             currentBalance = 0;
             localStorage.setItem('sitenexs_balance', 0);
             document.getElementById('userBalance').innerText = 'Rp 0';
-            const modalBal = document.getElementById('modalBalanceDisplay');
-            if (modalBal) modalBal.innerText = 'Rp 0';
             closeWithdrawModal();
-            showToast('Penarikan Diajukan', 'Permintaan pencairan dana berhasil dikirim.');
+            showToast('Penarikan Diajukan', 'Permintaan berhasil dikirim.');
         }
 
         window.switchTab = async function(tabName) {
@@ -974,58 +702,23 @@
             const tasksSec = document.getElementById('tasksSection');
             const historySec = document.getElementById('historySection');
             const filterCont = document.getElementById('filterCategoryContainer');
-            const mobTasks = document.getElementById('mobileNavTasks');
-            const mobHistory = document.getElementById('mobileNavHistory');
 
             if (tabName === 'tasks') {
-                taskBtn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
-                taskBtn.classList.remove('text-slate-500', 'hover:text-slate-800', 'hover:bg-slate-50');
-                
-                historyBtn.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
-                historyBtn.classList.add('text-slate-500', 'hover:text-slate-800', 'hover:bg-slate-50');
-
-                if (mobTasks && mobHistory) {
-                    mobTasks.classList.replace('text-slate-400', 'text-indigo-600');
-                    mobHistory.classList.replace('text-indigo-600', 'text-slate-400');
-                }
-
-                tasksSec.classList.add('active');
-                historySec.classList.remove('active');
+                taskBtn.classList.add('active'); historyBtn.classList.remove('active');
+                tasksSec.classList.add('active'); historySec.classList.remove('active');
                 if (filterCont) filterCont.style.display = 'block';
                 fetchMissions();
             } else {
-                historyBtn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
-                historyBtn.classList.remove('text-slate-500', 'hover:text-slate-800', 'hover:bg-slate-50');
-
-                taskBtn.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
-                taskBtn.classList.add('text-slate-500', 'hover:text-slate-800', 'hover:bg-slate-50');
-
-                if (mobTasks && mobHistory) {
-                    mobHistory.classList.replace('text-slate-400', 'text-indigo-600');
-                    mobTasks.classList.replace('text-indigo-600', 'text-slate-400');
-                }
-
-                historySec.classList.add('active');
-                tasksSec.classList.remove('active');
+                historyBtn.classList.add('active'); taskBtn.classList.remove('active');
+                historySec.classList.add('active'); tasksSec.classList.remove('active');
                 if (filterCont) filterCont.style.display = 'none';
                 await fetchUserBalance(currentUserUid);
                 loadHistory();
             }
         }
 
-        function showToast(title, message, type = 'success') {
+        function showToast(title, message) {
             const toast = document.getElementById('toast');
-            const iconWrapper = document.getElementById('toastIconWrapper');
-            const icon = document.getElementById('toastIcon');
-
-            if (type === 'error') {
-                iconWrapper.className = 'w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 text-lg';
-                icon.className = 'fas fa-exclamation-circle';
-            } else {
-                iconWrapper.className = 'w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-lg';
-                icon.className = 'fas fa-check-circle';
-            }
-
             document.getElementById('toastTitle').innerText = title;
             document.getElementById('toastDesc').innerText = message;
             toast.classList.add('show');
