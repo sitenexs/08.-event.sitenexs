@@ -47,7 +47,6 @@
         .sitenexs-toast-text h4 { font-size: 0.86rem; font-weight: 800; }
         .sitenexs-toast-text p { font-size: 0.78rem; color: var(--text-muted); }
 
-        /* NAVBAR */
         #navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); }
         .nav-container { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 0.75rem; }
         .logo { display: inline-flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
@@ -58,7 +57,6 @@
         .nav-links a { color: var(--text-muted); transition: var(--transition); }
         .nav-links a:hover { color: var(--primary); }
 
-        /* USER PROFILE DROPDOWN */
         .user-profile-wrapper { position: relative; display: inline-block; flex-shrink: 0; }
         .user-profile-badge {
             display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.7rem 0.25rem 0.28rem;
@@ -89,7 +87,6 @@
 
         .event-container { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; width: 100%; }
         
-        /* WALLET CARD */
         .wallet-card { 
             background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); 
             border: 1px solid var(--border-subtle); 
@@ -119,12 +116,10 @@
             margin-top: 0.15rem; white-space: nowrap; line-height: 1.2;
         }
 
-        /* TABS */
         .tabs { display: flex; background: var(--bg-card); border-radius: var(--radius-lg); padding: 4px; border: 1px solid var(--border-subtle); box-shadow: 0 2px 6px rgba(0,0,0,0.02); gap: 4px; }
         .tab-btn { flex: 1; background: none; border: none; padding: 0.6rem 0.65rem; font-weight: 700; color: var(--text-muted); cursor: pointer; border-radius: var(--radius-md); transition: var(--transition); font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; white-space: nowrap; }
         .tab-btn.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2); }
 
-        /* KATEGORI FILTER PILLS */
         .category-filter-container {
             display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.05rem 0 0.15rem;
             scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -144,7 +139,6 @@
         .section-content.active { display: block; animation: fadeInSec 0.22s ease; }
         @keyframes fadeInSec { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* KARTU MISI */
         .task-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 0.85rem; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03); transition: var(--transition); }
         .task-card:hover { border-color: var(--border-medium); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.06); }
         .task-img-container { width: 100%; height: 170px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -260,7 +254,7 @@
                         <h3>Saldo Reward Anda</h3>
                         <div class="balance" id="userBalance">Rp 0</div>
                     </div>
-                    <button class="btn btn-primary" onclick="showWithdrawModal()"><i class="fas fa-wallet"></i> Tarik Saldo</button>
+                    <a href="tarik-saldo.html" class="btn btn-primary"><i class="fas fa-wallet"></i> Tarik Saldo</a>
                 </div>
 
                 <div class="tabs">
@@ -268,7 +262,6 @@
                     <button class="tab-btn" onclick="switchTab('history')"><i class="fas fa-history"></i> Riwayat</button>
                 </div>
 
-                <!-- KATEGORI FILTER SOSMED -->
                 <div id="filterCategoryContainer" style="display: block;">
                     <div class="category-filter-container">
                         <button class="filter-pill active" onclick="filterMissions('all', this)">Semua Misi</button>
@@ -317,28 +310,6 @@
             <button class="btn btn-primary btn-block" id="submitTaskBtn" onclick="submitTask()">
                 <i class="fas fa-check-circle"></i> Kirim Bukti ke Admin
             </button>
-        </div>
-    </div>
-
-    <div class="modal" id="withdrawModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Tarik Saldo Reward</h3>
-                <button class="close-btn" onclick="closeWithdrawModal()"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="form-group">
-                <label>Metode Penarikan</label>
-                <select class="form-control" id="withdrawMethod">
-                    <option value="DANA">DANA E-Wallet</option>
-                    <option value="OVO">OVO / GoPay</option>
-                    <option value="BCA">Bank BCA</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Nomor Akun / Rekening Tujuan</label>
-                <input type="text" id="accountNumber" class="form-control" placeholder="Contoh: 085177137899">
-            </div>
-            <button class="btn btn-primary btn-block" onclick="processWithdraw()">Ajukan Penarikan</button>
         </div>
     </div>
 
@@ -701,19 +672,6 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Kirim Bukti ke Admin';
             }
-        }
-
-        window.showWithdrawModal = function() {
-            if (currentBalance <= 0) { showToast('Saldo Kosong', 'Saldo masih Rp 0!', 'error'); return; }
-            document.getElementById('withdrawModal').style.display = 'flex';
-        }
-        window.closeWithdrawModal = function() { document.getElementById('withdrawModal').style.display = 'none'; }
-        window.processWithdraw = function() {
-            currentBalance = 0;
-            localStorage.setItem('sitenexs_balance', 0);
-            document.getElementById('userBalance').innerText = 'Rp 0';
-            closeWithdrawModal();
-            showToast('Penarikan Diajukan', 'Permintaan berhasil dikirim.');
         }
 
         window.switchTab = async function(tabName) {
