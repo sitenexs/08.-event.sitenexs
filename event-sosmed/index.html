@@ -221,6 +221,8 @@
         .form-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main); }
         .form-control { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border-medium); border-radius: var(--radius-md); font-size: 0.95rem; background-color: var(--bg-body); color: var(--text-main); outline: none; transition: var(--transition); }
         .form-control:focus { border-color: var(--primary); background-color: #ffffff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+        .profile-auto-box { display: flex; align-items: center; gap: 0.65rem; padding: 0.75rem 1rem; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-size: 0.92rem; font-weight: 700; color: var(--text-main); }
+        .profile-auto-box i { color: var(--primary); }
         
         .footer-simple { text-align: center; padding: 3rem 0; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); margin-top: 4rem; }
 
@@ -301,12 +303,11 @@
                 <button class="close-btn" onclick="closeSubmitModal()"><i class="fas fa-times"></i></button>
             </div>
             <div class="form-group">
-                <label>Akun / Username Anda</label>
-                <input type="text" id="taskInput" class="form-control" placeholder="Masukkan username Anda" required>
-            </div>
-            <div class="form-group">
-                <label>Link Postingan / Keterangan Bukti</label>
-                <input type="text" id="proofLink" class="form-control" placeholder="Contoh link atau catatan">
+                <label>Nama Pengguna (Otomatis dari Profil)</label>
+                <div class="profile-auto-box">
+                    <i class="fas fa-user-check"></i>
+                    <span id="submitUserDisplay">Akun Sitenexs</span>
+                </div>
             </div>
             <div class="form-group">
                 <label>Upload Screenshot Bukti <span style="color: #ef4444;">*Wajib</span></label>
@@ -368,6 +369,7 @@
         const auth = getAuth(app);
 
         let currentUserUid = localStorage.getItem('sitenexs_uid');
+        let currentUserName = localStorage.getItem('sitenexs_username') || 'Akun Sitenexs';
         let currentBalance = 0;
         let selectedMission = null;
         let allMissionsCache = [];
@@ -398,13 +400,16 @@
                 localStorage.setItem('sitenexs_logged_in', 'true');
                 localStorage.setItem('sitenexs_uid', user.uid);
 
-                let displayName = user.displayName || 'Akun Sitenexs';
+                let displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Akun Sitenexs');
                 try {
                     const userSnap = await getDoc(doc(db, "users", user.uid));
                     if (userSnap.exists() && userSnap.data().namaLengkap) {
                         displayName = userSnap.data().namaLengkap;
                     }
                 } catch (e) {}
+
+                currentUserName = displayName;
+                localStorage.setItem('sitenexs_username', currentUserName);
 
                 const initial = displayName.charAt(0).toUpperCase();
                 authContainer.innerHTML = `
@@ -425,6 +430,8 @@
                     </div>
                 `;
             } else {
+                currentUserName = 'Akun Sitenexs';
+                localStorage.removeItem('sitenexs_username');
                 authContainer.innerHTML = `
                     <a href="https://event.sitenexs.com/event-sosmed/sign-in" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Masuk</a>
                 `;
@@ -452,6 +459,7 @@
                     await signOut(auth);
                     localStorage.removeItem('sitenexs_logged_in');
                     localStorage.removeItem('sitenexs_uid');
+                    localStorage.removeItem('sitenexs_username');
                     localStorage.removeItem('sitenexs_balance');
                     showToast('Berhasil Keluar', 'Anda telah keluar dari akun.');
                     setTimeout(() => { window.location.reload(); }, 1000);
@@ -587,7 +595,7 @@
                             <div class="history-item">
                                 <div class="history-info">
                                     <h4>${s.missionTitle}</h4>
-                                    <p><b>Akun:</b> ${s.username}</p>
+                                    <p><b>Pengguna:</b> ${s.username}</p>
                                 </div>
                                 <div class="history-status">
                                     <span class="status-badge ${badgeClass}">${statusText}</span>
@@ -604,14 +612,28 @@
             }
         }
 
-        window.openSubmitModal = function(missionId, title, reward) {
+        window.openSubmitModal = async function(missionId, title, reward) {
             if (!currentUserUid) {
                 alert('Silakan Masuk terlebih dahulu untuk mengumpulkan tugas!');
                 window.location.href = 'sign-in.html';
                 return;
             }
+
+            if (auth.currentUser && !currentUserUid.startsWith('device_')) {
+                let resolvedName = auth.currentUser.displayName || (auth.currentUser.email ? auth.currentUser.email.split('@')[0] : currentUserName);
+                try {
+                    const userSnap = await getDoc(doc(db, "users", auth.currentUser.uid));
+                    if (userSnap.exists() && userSnap.data().namaLengkap) {
+                        resolvedName = userSnap.data().namaLengkap;
+                    }
+                } catch (e) {}
+                currentUserName = resolvedName;
+                localStorage.setItem('sitenexs_username', currentUserName);
+            }
+
             selectedMission = { missionId, title, reward };
             document.getElementById('modalTaskTitle').innerText = 'Misi: ' + title;
+            document.getElementById('submitUserDisplay').innerText = currentUserName;
             document.getElementById('submitModal').style.display = 'flex';
         }
 
@@ -643,12 +665,9 @@
         }
 
         window.submitTask = async function() {
-            const taskInput = document.getElementById('taskInput').value.trim();
-            const proofLink = document.getElementById('proofLink').value.trim();
             const fileInput = document.getElementById('proofImageFile');
             const submitBtn = document.getElementById('submitTaskBtn');
 
-            if (!taskInput) { alert('Masukkan username Anda!'); return; }
             if (!fileInput.files || !fileInput.files[0]) { alert('Wajib mengunggah screenshot!'); return; }
 
             submitBtn.disabled = true;
@@ -661,8 +680,7 @@
                     missionTitle: selectedMission.title,
                     reward: selectedMission.reward,
                     uid: currentUserUid,
-                    username: taskInput,
-                    proof: proofLink || '-',
+                    username: currentUserName,
                     proofImageUrl: proofImageUrl,
                     status: 'pending',
                     createdAt: new Date().toISOString()
@@ -670,8 +688,6 @@
 
                 closeSubmitModal();
                 showToast('Tugas Terkirim!', 'Bukti berhasil dikirim.');
-                document.getElementById('taskInput').value = '';
-                document.getElementById('proofLink').value = '';
                 fileInput.value = '';
                 fetchMissions();
                 loadHistory();
